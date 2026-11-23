@@ -1,10 +1,12 @@
+package SortingAndSearching;
+
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.HashMap;
-import java.util.StringTokenizer;
+import java.util.*;
 
-public class Sumof3Value {
+public class Playlist {
    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
    static StringTokenizer st;
 
@@ -24,31 +26,20 @@ public class Sumof3Value {
 
    public static void main(String[] args) throws IOException {
       int n = nextInt();
-      int x = nextInt();
-      int[] arr = new int[n];
+      int arr[] = new int[n];
       for (int i = 0; i < n; i++) {
          arr[i] = nextInt();
       }
-      HashMap<Integer, Integer> mp = new HashMap<>();
-      int oneidx = -1;
-      int Secondidx = -1;
-      int tidx = -1;
+      int i = 0, len = 0;
+      Set<Integer> set = new HashSet<>();
       for (int j = 0; j < n; j++) {
-         for (int i = j + 1; i < n; i++) {
-            int sum = arr[i] + arr[j];
-            if (mp.containsKey(x - sum)) {
-               oneidx = mp.get(x - sum) + 1;
-               Secondidx = i + 1;
-               tidx = j + 1;
-               break;
-            }
-            mp.put(arr[i], i);
+         while (set.contains(arr[j])) {
+            set.remove(arr[i]);
+            i++;
          }
+         set.add(arr[j]);
+         len = Math.max(len, j - i + 1);
       }
-      if (oneidx != Secondidx) {
-         System.out.print((tidx) + " " + (oneidx) + " " + (Secondidx));
-      } else {
-         System.out.println("IMPOSSIBLE");
-      }
+      System.out.println(len);
    }
 }
