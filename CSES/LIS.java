@@ -90,7 +90,7 @@ public class LIS {
       while (j < n) {
          if (dp[j] > dp[i]) {
             list.add(arr[i]);
-            i=j;
+            i = j;
             j++;
          } else if (dp[j] == dp[i]) {
             i++;
@@ -99,10 +99,10 @@ public class LIS {
             j++;
          }
       }
-      list.add(arr[n-1]);
+      list.add(arr[n - 1]);
       System.out.println();
       for (int a = 0; a < list.size(); a++) {
-         System.out.print(list.get(a) +" ");
+         System.out.print(list.get(a) + " ");
       }
    }
 }
